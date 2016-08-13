@@ -28,6 +28,10 @@ You could provide each class in its own file for loading, and then maintain the 
 
 So the decision was made to collect classes into larger units that could be loaded at once, in a single network request. These units of loading were called **packages**, and are the files that the Generator actually produces. Now the runtime maintains a mapping of parts to packages, and loads corresponding packages when a part is requested.
 
+#### Calculating the Class Dependencies of a Part
+
+How the config.json entries are evaluated. Which classes are excluded from the part dependencies, although there exist dependencies from classes that are already included in the part.
+
 #### The Mapping of Classes to Packages
 
 The stroke of genius now was (I can say that as it wasn't mine) to use an equivalence relation to group classes in packages: **All the classes that are required by the same parts go into the same package**. For example, if you have five parts the classes required by the first, second and forth part would make up a package, as would the classes that are required by the third, forth and fifth part, as would the classes that are only required by the second part. This has a few consequences:
