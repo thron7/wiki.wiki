@@ -1,8 +1,10 @@
-There is plenty of documentation on how to [use parts in qooxdoo](http://www.qooxdoo.org/5.0.1/pages/development/parts_overview.html). This is my account on the implementation of parts as I worked on qooxdoo's build tool, the Generator, for quite some time.
+There is plenty of documentation on how to [use parts in qooxdoo](http://www.qooxdoo.org/5.0.1/pages/development/parts_overview.html). This is my account on the implementation of parts as I worked on qooxdoo's build tool, the Generator, for quite some time. The implementation of the ideas that follow below was one of the intellectually most challenging exercises in my entire career.
 
-### Motivation
+### Motivation for Parts
 
 Parts are a means for lazy loading of application code. This means faster application start-up time, lower memory footprint and less bandwidth consumption if a part is not loaded. Classical examples for such a part are a complex configuration dialog, a specialized editor, or a form that is part of a tabview. All these examples are elements in the application that need not be present at the very moment the application is started, but are rather dedicated features that are only brought up on demand, in a special situation, or in some concrete workflow, and can usually be loaded on a as-needed basis. Another application area is localization data where the user chooses e.g. in a login dialog the language to use, and then only those language strings are loaded as a separate part. During my time I've seen an application consisting of around 1,000 qooxdoo classes, with 120,000 - 150,000 lines of application code, and around 15 defined parts.
+
+Remember that the motiviation for parts stem from a time where both download times over the Internet as well as browser performance were serious impediments to user-perceived performance.
 
 ### Overview
 
@@ -36,6 +38,16 @@ The stroke of genius now was (I can say that as it wasn't mine) to use an equiva
 
 Now the runtime of qooxdoo has to maintain a mapping of parts to packages, and when a part is requested load the packages that are not already loaded.
 
-#### Dependency ordering
+#### Dependency Ordering
 
-The classes of an application are in dependency relations among each other, and this dependency relation defines a (partial) ordering of the classes which has to be observed the classes are loaded in the client.
+The classes of an application are in dependency relations among each other, and this dependency relation defines a (partial) ordering of the classes which has to be observed when the classes are loaded in the client (otherwise you would get 'undefined symbol' exceptions in the browser). The dependency relationship carries over to the packages. A package depends on other packages in the same way as the classes in that package depend on the classes in those other packages. If a class in the first package depends on another class in a second package, the second package belongs to the set of required packages of the first package. The definition of packages along the equivalence relation creates an ordering of the packages where more specific packages (e.g. a package that is only required by a single part) depend on packages with more general classes, which are used in more parts. So the more general packages need to be loaded first, are more likely to be loaded when a part is requested, and the more specific packages are to be loaded later. Of course, each classes in a package have to be ordered too.
+
+So this is the basic idea how parts are implemented in the Generator. But it turns out that this basic partitioning results in a relatively high number of packages which means, you need more server requests to load a single part. This issue is addressed in the optimization phase.
+
+### Optimization of Parts
+
+The idea of the optimization phase is to merge packages together to have fewer packages, in order to reduce the overall number of network requests (This is often called *"part collapsing"*). Merging is done such that a more specific package is merged into a more general one. More specifically, packages are merged into those packages that are required in the same set of parts (and some more). As a consequence you could simply remove the more specific package from the list of all affected parts, as its classes would now automatically be provided by the more general package. The price is only that some packages requiring the more general package would now also load classes they actually don't need.
+
+Of course you can continue this process until you have again a single, big package that contains all classes of the app, so the challenge is to guard this process with constraints so that it doesn't overshoot. The Generator configuration for parts has various keys that deal with that problem. The general strategy is to stop the process as soon as some criterion is fulfilled, e.g. no packages are smaller than a given size, or a package is a localization package that is supposed to be left alone.
+
+If you can predict the order in which parts of your application are loaded (e.g. because one part is only accessible through another part) the Generator can optimize more aggressively.
