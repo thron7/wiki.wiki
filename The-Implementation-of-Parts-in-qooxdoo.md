@@ -34,4 +34,8 @@ The stroke of genius now was (I can say that as it wasn't mine) to use an equiva
 * This is the maximum number. For concrete application the actual number can easily be less as not all possible combinations of common dependencies actually exist between parts.
 * An application that doesn't use parts in its configuration can still be viewed as an application implicitely defining a single part that comprises all required classes. Hence it can be viewed as a trivial corner case of applications with parts, and it is implemented like that.
 
-Now the runtime of 
+Now the runtime of qooxdoo has to maintain a mapping of parts to packages, and when a part is requested load the packages that are not already loaded.
+
+#### Dependency ordering
+
+The classes of an application are in dependency relations among each other, and this dependency relation defines a (partial) ordering of the classes which has to be observed the classes are loaded in the client.
