@@ -1,6 +1,3 @@
-Compiling qooxdoo Source Code
-=============================
-
 The job of the compiler is traditionally to de-serialize source text (parsing, compiler frontend), do some work on the resulting AST (checks, transformations, optimization), and serialize the AST again in some sequential form that is consumable by a (virtual) machine (compiler backend). (Technically, this should be called a *transpiler* rather than a compiler, as the produced output language is the same as the input language (and therefore on the same level of abstraction); but nobody apart from compiler writers understands the term "transpiler" so I stick with the much more familiar term "compiler".) Let's look at these phases in the context of qooxdoo, with special attention to how a phase can be realized. This should also help to identify modules that can be independently implemented, or plugged in from NPM:
 
 * *phase*: Parsing
