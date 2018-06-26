@@ -1,6 +1,4 @@
- *  [Compiling qooxdoo Source Code](Compiling-qooxdoo-Source-Code)
  *  [Home](Home)
- *  [The Implementation of Parts in qooxdoo](The-Implementation-of-Parts-in-qooxdoo)
  *  **principles**
      *  [Agile](Agile)
      *  [Culture](Culture)
@@ -8,3 +6,6 @@
      *  [Quality](Quality)
      *  [Readme](Readme)
      *  [Testing](Testing)
+ *  **qooxdoo**
+     *  [Compiling qooxdoo Source Code](Compiling-qooxdoo-Source-Code)
+     *  [The Implementation of Parts in qooxdoo](The-Implementation-of-Parts-in-qooxdoo)
