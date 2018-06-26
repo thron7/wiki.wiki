@@ -33,7 +33,8 @@ def LinkGenerator():
             md_link = "**%s**" % basename
         else:
             name, ext = os.path.splitext(feil)
-            link = os.path.join(relpath, name)
+            #link = os.path.join(relpath, name)
+            link = name
             title = name.replace('-',' ')
             md_link = "[%s](%s)" % (title, link)
 
