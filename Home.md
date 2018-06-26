@@ -1,2 +1,10 @@
-[[The Implementation of Parts in qooxdoo|The-Implementation-of-Parts-in-qooxdoo]]
-
+ *  [Compiling qooxdoo Source Code](./Compiling-qooxdoo-Source-Code)
+ *  [Home](./Home)
+ *  [The Implementation of Parts in qooxdoo](./The-Implementation-of-Parts-in-qooxdoo)
+ *  **principles**
+     *  [Agile](./principles/Agile)
+     *  [Culture](./principles/Culture)
+     *  [Polyglot](./principles/Polyglot)
+     *  [Quality](./principles/Quality)
+     *  [Readme](./principles/Readme)
+     *  [Testing](./principles/Testing)
