@@ -1,7 +1,7 @@
 ## Polyglot Programming
 
 - Can kill developer excellence.
-- There are some exceptional devs that can swith easily and naturally between languages and still maintain the highest skill level in each of them.
+- There are some exceptional devs that can switch easily and naturally between languages and still maintain the highest skill level in each of them.
 - But for many others (me included), they get better if they are knee-deep immersed in a single language.
 - Switching the language is like booting a different operating system on a computer. It is expensive, and everytime you lose context.
 - A language guides the thought process, determins what you can express and how you express it (Sapir-Whorf). Changing the language is like re-wiring the brain.
