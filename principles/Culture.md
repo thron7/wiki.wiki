@@ -19,7 +19,7 @@
       * Of course they need some understanding, like the first type. But it is strictly limited to make things run. No academic interest.
       * Ideal devops, sysadmins.
 
-    * **I create**
+    * **"I create"**
 
       * This type needs some of the capabilities of the previous two, but only so much as to create new things. Their satisfaction comes from creation.
       * They want to achieve a certain goal that can be reached by writing code. When they're done new code is in the world.
