@@ -1,5 +1,11 @@
 ## Quality
 
+#### Teams _avoid_ mistakes, individuals _achieve_ results
+
+* Teams are good at avoiding mistakes individuals frequently run into, like getting stuck on problem or working in the wrong direction.
+* But a team, however well they work together, communicate and interact, with no ideas, is futile.
+* However they interact, only individuals have ideas. They might be partial for the problem at hand, and others might amend or inspire. But every real achievement, at least in the world that I live, comes from an individual mind.
+* [Compare with rowing; performance as sum of individual performances; music? choir performance?]
 
 #### Compromises
 
