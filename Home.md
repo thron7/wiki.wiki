@@ -3,6 +3,7 @@
      *  [Agile](Agile)
      *  [Culture](Culture)
      *  [Hackerism](Hackerism)
+     *  [Pair Programming](Pair-Programming)
      *  [Polyglot](Polyglot)
      *  [Quality](Quality)
      *  [Readme](Readme)
