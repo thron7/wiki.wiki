@@ -28,4 +28,5 @@
       * Ideal programmers, devops.
 
 
-![This is why you shouldn't interrupt a programmer](http://twitpic.com/dj27dh)
+![This is why you shouldn't interrupt a programmer](http://twitpic.com/dj27dh "This is why you shouldn't interrupt a programmer")
+
