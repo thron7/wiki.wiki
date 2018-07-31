@@ -26,3 +26,6 @@
       * There is a sub-type that is not very selective as to what programming language to use, which framework, or IDE. Everything that works is good enough. They are only interested in the end result.
       * The other sub-type  is much more selective towards the tools they use, e.g. they prefer some languages over others. It is not enough that a solution works, it also has to be "beautiful".
       * Ideal programmers, devops.
+
+
+![This is why you shouldn't interrupt a programmer](http://twitpic.com/dj27dh)
