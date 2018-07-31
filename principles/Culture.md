@@ -27,6 +27,5 @@
       * The other sub-type  is much more selective towards the tools they use, e.g. they prefer some languages over others. It is not enough that a solution works, it also has to be "beautiful".
       * Ideal programmers, devops.
 
-
-![This is why you shouldn't interrupt a programmer](https://heeris.id.au/trinkets/ProgrammerInterrupted.png "This is why you shouldn't interrupt a programmer")
+<img width="477" height="1832" style="display:block; margin-left:auto; margin-right:auto; width=70%" alt="This is why you shouldn't interrupt a programmer" src="https://heeris.id.au/trinkets/ProgrammerInterrupted.png">
 
